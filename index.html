@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Desktop Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: url("bg.jpeg") no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  overflow: hidden;
+}
+
+/* ---------- WINDOW BASE ---------- */
+.window {
+  position: absolute;
+  background: #254F22;
+  border-radius: 14px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+}
+
+/* ---------- TITLE BAR ---------- */
+.title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 2px solid rgba(0,0,0,0.25);
+  border-radius: 12px 12px 0 0;
+  font-size: 15px;
+  text-transform: lowercase;
+  color: #000;
+}
+
+.close {
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.close:hover {
+  opacity: 1;
+}
+
+/* ---------- HOME WINDOW ---------- */
+#home {
+  width: 760px;
+  max-width: 90vw;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.home-content {
+  padding: 80px 40px 70px;
+  text-align: center;
+}
+
+.home-content h1 {
+  font-size: 64px;
+  font-weight: 300;
+  margin: 0;
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+/* ---------- BUTTONS ---------- */
+.button-row {
+  margin-top: 70px;
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  width: 90px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.action-btn:hover {
+  transform: scale(1.15);
+}
+
+.icon-box {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 10px;
+  border: 2px solid white;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-box svg {
+  width: 28px;
+  height: 28px;
+  stroke: white;
+}
+
+.label {
+  font-size: 14px;
+  text-transform: lowercase;
+}
+
+/* ---------- INFO WINDOWS ---------- */
+.info-window {
+  width: min(900px, 90vw);
+  max-height: 80vh;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+}
+
+.info-content {
+  padding: 50px 40px;
+  text-align: center;
+  max-height: calc(80vh - 56px);
+  overflow-y: auto;
+}
+
+.info-content .icon-box {
+  margin-bottom: 20px;
+}
+
+.note {
+  margin-top: 40px;
+  padding: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 12px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* Optional scrollbar styling */
+.info-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.info-content::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 4px;
+}
+</style>
+</head>
+<body>
+
+<!-- HOME WINDOW -->
+<div class="window" id="home">
+  <div class="title-bar">home</div>
+
+  <div class="home-content">
+    <h1><span style="color:#0AC4E0;">hi!, i'm prabhroop</span></h1>
+
+    <div class="subtitle"><span style="color:#5db7c4;">machine learning scientist, software developer, film enthusiast</span></div>
+<div class="subtitle">
+  <a href="mailto:prabhroop2002.pr@gmail.com"
+     style="color:#5db7c4; text-decoration:none;"
+     onmouseover="this.style.textDecoration='none'"
+     onmouseout="this.style.textDecoration='none'">
+    email: prabhroop2002.pr@gmail.com
+  </a>
+</div>
+
+    <div class="button-row">
+
+      <div class="action-btn" onclick="openWindow('education')">
+        <div class="icon-box">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path d="M22 12L12 6 2 12l10 6 10-6z"/>
+            <path d="M6 14v4c0 1 3 2 6 2s6-1 6-2v-4"/>
+          </svg>
+        </div>
+        <div class="label">education</div>
+      </div> 
+
+      <div class="action-btn" onclick="openWindow('work')">
+        <div class="icon-box">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <rect x="3" y="7" width="18" height="13" rx="2"/>
+            <path d="M9 7V5a3 3 0 016 0v2"/>
+          </svg>
+        </div>
+        <div class="label">work</div>
+      </div>
+
+      
+
+      
+      <div class="action-btn" onclick="openWindow('projects')">
+        <div class="icon-box">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4M12 16h.01"/>
+          </svg>
+        </div>
+        <div class="label">projects</div>
+      </div>
+
+      
+
+      <div class="action-btn" onclick="openWindow('skills')">
+        <div class="icon-box">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path d="M4 4h16v16H4z"/>
+            <path d="M4 4l8 8 8-8"/>
+          </svg>
+        </div>
+        <div class="label">skills</div>
+      </div>
+
+      <div class="action-btn" onclick="openWindow('links')">
+        <div class="icon-box">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path d="M10 14a5 5 0 007.07 0l1.41-1.41a5 5 0 00-7.07-7.07L10 6"/>
+            <path d="M14 10a5 5 0 00-7.07 0L5.5 11.43a5 5 0 007.07 7.07L14 18"/>
+          </svg>
+        </div>
+        <div class="label">links</div>
+      </div>
+
+      
+
+    </div>
+  </div>
+</div>
+
+
+<div class="window info-window" id="work">
+  <div class="title-bar">
+    <span>work</span>
+    <span class="close" onclick="closeWindow('work')">[x]</span>
+  </div>
+
+  <div class="info-content" style="text-align: left;">
+
+    <!-- ===== ROLE 1 ===== -->
+    <div style="margin-bottom: 28px;">
+      <div style="font-size: 17px; font-weight: 600; color:#0AC4E0;">
+        Graduate Research Assistant (Master’s Capstone Project)
+      </div>
+
+      <div style="font-size: 14px; opacity: 0.9; margin-top: 2px;">
+        Edmonton, Alberta, Canada
+      </div>
+
+      <div style="margin-top: 4px; font-size: 14px;">
+        <strong>Department of Electrical &amp; Computer Engineering</strong>, University of Alberta
+      </div>
+
+      <div style="margin-top: 4px; font-size: 13px;">
+        <strong>January 2026 – Present</strong>
+      </div>
+
+      <ul style="margin-top: 10px; padding-left: 18px; font-size: 13px;">
+        <li>
+          Replicated and extended a weakly supervised histopathology pipeline using multiple instance learning
+          (mean pooling and CLAM-style attention) on breast cancer SVS whole-slide images and ovarian cancer datasets,
+          with ongoing extension toward graph-based slide representations using GNNs.
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== ROLE 2 ===== -->
+    <div style="margin-bottom: 28px;">
+      <div style="font-size: 17px; font-weight: 600; color:#0AC4E0;">
+        ML Research Assistant
+      </div>
+
+      <div style="font-size: 14px; opacity: 0.9; margin-top: 2px;">
+        Edmonton, Alberta, Canada
+      </div>
+
+      <div style="margin-top: 4px; font-size: 14px;">
+        <strong>Department of Mechanical Engineering</strong>, University of Alberta
+      </div>
+
+      <div style="margin-top: 4px; font-size: 13px;">
+        <strong>June 2025 – December 2025</strong>
+      </div>
+
+      <ul style="margin-top: 10px; padding-left: 18px; font-size: 13px;">
+        <li>
+          Trained, validated, and deployed YOLO-based bone detection models (95.86% validation accuracy),
+          eliminating manual annotation bottlenecks and accelerating dataset iteration cycles across 10,000+ frames.
+        </li>
+        <li>
+          Implemented a programmatic 3D pose optimization framework by interfacing with PyAutoscoper via low-latency
+          socket communication, enabling frame-wise optimization of bone pose parameters and seamless integration of
+          deep learning outputs with physics-based reconstruction.
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== ROLE 3 ===== -->
+    <div style="margin-bottom: 28px;">
+      <div style="font-size: 17px; font-weight: 600; color:#0AC4E0;">
+        Spatial Data &amp; GNN Research Assistant
+      </div>
+
+      <div style="font-size: 14px; opacity: 0.9; margin-top: 2px;">
+        Edmonton, Alberta, Canada
+      </div>
+
+      <div style="margin-top: 4px; font-size: 14px;">
+        <strong>Department of Civil &amp; Environmental Engineering</strong>, University of Alberta
+      </div>
+
+      <div style="margin-top: 4px; font-size: 13px;">
+        <strong>May 2025 – August 2025</strong>
+      </div>
+
+      <ul style="margin-top: 10px; padding-left: 18px; font-size: 13px;">
+        <li>
+          Developed graph neural network–based traffic forecasting pipelines for the City of Edmonton,
+          modeling complex spatial dependencies in large-scale urban transportation networks.
+        </li>
+        <li>
+          Implemented and benchmarked Chebyshev GNNs and GAN-based graph models for AAWDT prediction,
+          improving capture of non-linear spatial–temporal traffic dynamics.
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== ROLE 4 ===== -->
+    <div>
+      <div style="font-size: 17px; font-weight: 600; color:#0AC4E0;">
+        Undergraduate Research Assistant
+      </div>
+
+      <div style="font-size: 14px; opacity: 0.9; margin-top: 2px;">
+        Amritsar, Punjab, India
+      </div>
+
+      <div style="margin-top: 4px; font-size: 14px;">
+        <strong>Department of Computer Engineering &amp; Technology</strong>, Guru Nanak Dev University
+      </div>
+
+      <div style="margin-top: 4px; font-size: 13px;">
+        <strong>January 2024 – June 2024</strong>
+      </div>
+
+      <ul style="margin-top: 10px; padding-left: 18px; font-size: 13px;">
+        <li>
+          Trained ResNet50 and ensemble models on 50,000+ plant pathology images, achieving 99.57% validation accuracy
+          and &gt;96% test accuracy through color-constancy and image-enhancement preprocessing.
+        </li>
+        <li>
+          Delivered a Streamlit-based demo for real-time inference, enabling fast qualitative testing and model validation.
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+
+<div class="window info-window" id="education">
+  <div class="title-bar">
+    <span>education</span>
+    <span class="close" onclick="closeWindow('education')">[x]</span>
+  </div>
+
+  <div class="info-content" style="text-align: left;">
+
+    <!-- ===== MASTER'S ===== -->
+    <div style="margin-bottom: 36px;">
+      <div style="font-size: 18px; font-weight: 600; color:#0AC4E0;">
+        University of Alberta
+      </div>
+
+      <div style="margin-top: 4px; font-weight: 500;">
+        M.Eng. in Electrical &amp; Computer Engineering (<i>Specialization in Computer Engineering</i>)
+      </div>
+
+      <div style="margin-top: 6px; font-size: 14px; opacity: 0.9;">
+        Edmonton, Alberta, Canada
+      </div>
+
+      <div style="margin-top: 6px; font-size: 14px;">
+        <strong>Sept 2024 – May 2026</strong>
+      </div>
+
+      <!-- 3x3 TABLE -->
+      <table style="margin-top: 16px; border-collapse: collapse; width: 100%; font-size: 13px;">
+  
+  <!-- Column width control -->
+  <colgroup>
+    <col style="width: 12%;">   <!-- Semester column -->
+    <col style="width: 29.33%;">
+    <col style="width: 29.33%;">
+    <col style="width: 29.33%;">
+  </colgroup>
+
+  <tbody>
+    <tr>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;"><strong>Sem 1</strong></td>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;">ECE 511: Advanced Digital Circuit &amp; System Design</td>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;">ECE 522: Software Construction, Verification &amp; Evolution</td>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;">ECE 547: Fundamentals of Solid State Devices</td>
+    </tr>
+
+    <tr>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;"><strong>Sem 2</strong></td>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;">ECE 559: Microfabrication &amp; Nanofabrication-II</td>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;">ECE 740: Robot Learning — Principles &amp; Advances</td>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;">ECE 720: Deep Learning in Computer Vision</td>
+    </tr>
+
+    <tr>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;"><strong>Sem 3</strong></td>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;">CMPUT 644: Optimization &amp; Machine Learning in Computer Systems</td>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;">ECE 578: Micrometer &amp; Millimeter-Wave Circuits</td>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;">ENGG 700: Technical &amp; Professional Communications</td>
+    </tr>
+
+    <tr>
+      <td style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;"><strong>Sem 4</strong></td>
+      <td colspan="3" style="border: 1px solid rgba(255,255,255,0.4); padding: 8px;">
+        ECE 910: Capstone Project
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+    </div>
+
+    <!-- ===== BACHELOR'S ===== -->
+    <div>
+      <div style="font-size: 18px; font-weight: 600; color:#0AC4E0;">
+        Guru Nanak Dev University
+      </div>
+
+      <div style="margin-top: 4px; font-weight: 500;">
+        B.Tech. in Computer Science Engineering
+      </div>
+
+      <div style="margin-top: 6px; font-size: 14px; opacity: 0.9;">
+        Amritsar, Punjab, India
+      </div>
+
+      <div style="margin-top: 6px; font-size: 14px;">
+        <strong>Aug 2020 – May 2024</strong>
+      </div>
+      <!-- 5x8 TABLE -->
+      <table style="margin-top: 16px; border-collapse: collapse; width: 100%; font-size: 12px;">
+
+ <table style="margin-top:16px; border-collapse:collapse; width:100%; font-size:12px;">
+
+  <!-- Column widths -->
+  <colgroup>
+    <col style="width:10%;">
+    <col style="width:12.857%;">
+    <col style="width:12.857%;">
+    <col style="width:12.857%;">
+    <col style="width:12.857%;">
+    <col style="width:12.857%;">
+    <col style="width:12.857%;">
+    <col style="width:12.857%;">
+  </colgroup>
+
+  <tbody>
+
+    <!-- SEM 1 -->
+    <tr>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px; font-weight:600;">Sem 1</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CEL 120: Engineering Mechanics</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">MEL 121: Engineering Graphics &amp; Drafting Using AUTOCAD</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">MTL 101: Mathematics-I</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">PHL 183: Physics</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">MEL 110: Intro. to Engg. Materials</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">PBL 121: Punjabi</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;"></td>
+    </tr>
+
+    <!-- SEM 2 -->
+    <tr>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px; font-weight:600;">Sem 2</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CYL 197: Engineering Chemistry</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">MTL 102: Mathematics-II</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">ECL 119: Basics of Electrical &amp; Electronics Eng.</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 126: Python</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">ENL 101: Communicative English-I</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">MEP 102: Manufacturing Practices</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">PBL 131: Punjabi-II</td>
+    </tr>
+
+    <!-- SEM 3 -->
+    <tr>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px; font-weight:600;">Sem 3</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 231: Data Structures &amp; Programming Methodology</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 233: Programming in C++</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">ECL 291: Digital Circuits &amp; Logic Design</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">ENL 201: Written &amp; Oral Technical Communication</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">ESL 220: Environmental Studies</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;"></td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;"></td>
+    </tr>
+
+    <!-- SEM 4 -->
+    <tr>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px; font-weight:600;">Sem 4</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 240: Operating Systems</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 241: Data Communication</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 243: System Programming</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 244: Discrete Structures</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 245: Computer Architecture</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">PSL 055: Human Rights &amp; Constitutional Duties</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;"></td>
+    </tr>
+
+    <!-- SEM 5 -->
+    <tr>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px; font-weight:600;">Sem 5</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 330: System Analysis &amp; Design</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 332: Relational Database Management Systems</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 333: Design &amp; Analysis of Algorithms</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 351: Formal Languages &amp; Automata Theory</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 336: Programming in ASP.NET</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">ECM 103: Industrial Internet of Things</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;"></td>
+    </tr>
+
+    <!-- SEM 6 -->
+    <tr>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px; font-weight:600;">Sem 6</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 342: Object Oriented Analysis &amp; Design</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 344: Object Oriented Programming using Java</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 350: Software Engineering in Testing</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 347: Real Time Systems</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 349: Language Processor</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;"></td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;"></td>
+    </tr>
+
+    <!-- SEM 7 -->
+    <tr>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px; font-weight:600;">Sem 7</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 481: Computer Graphics</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 474: Cloud Computing</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 477: Artificial Intelligence</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 478: Machine Learning</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;">CSL 472: Internet Protocol</td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;"></td>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px;"></td>
+    </tr>
+
+    <!-- SEM 8 -->
+    <tr>
+      <td style="border:1px solid rgba(255,255,255,0.35); padding:6px; font-weight:600;">Sem 8</td>
+      <td colspan="7" style="border:1px solid rgba(255,255,255,0.35); padding:6px;">
+        CSD 480: Industrial Training (Research Work)
+      </td>
+    </tr>
+
+  </tbody>
+</table>
+
+</table>
+
+    </div>
+
+  </div>
+</div>
+
+
+<div class="window info-window" id="projects">
+  <div class="title-bar">
+    <span>projects</span>
+    <span class="close" onclick="closeWindow('projects')">[x]</span>
+  </div>
+
+  <div class="info-content" style="text-align: left;">
+
+    <!-- ===== PROJECT 1 ===== -->
+    <div style="margin-bottom: 26px;">
+      <div style="font-size: 16px; font-weight: 600; color:#0AC4E0;">
+        Decision-Focused Learning for Risk-Aware Energy Portfolio Optimization
+      </div>
+      <div style="font-size: 13px; opacity: 0.9; margin-top: 2px;">
+        <strong>Python, PyTorch, PyEPO, Gurobi</strong>
+      </div>
+      <ul style="margin-top: 8px; padding-left: 18px; font-size: 13px;">
+        <li>
+          Built an end-to-end PJM bidding pipeline using 15-minute (96-slot) daily horizons and a
+          CVaR-constrained portfolio optimizer.
+        </li>
+        <li>
+          Trained a decision-focused learning model (vs. Predict-then-Optimize) to improve realized-profit
+          decisions across 50+ simulated days.
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== PROJECT 2 ===== -->
+    <div style="margin-bottom: 26px;">
+      <div style="font-size: 16px; font-weight: 600; color:#0AC4E0;">
+        HFSS Bandpass Filter Design Automation using Machine Learning
+      </div>
+      <div style="font-size: 13px; opacity: 0.9; margin-top: 2px;">
+        <strong>HFSS, PyAEDT, Python, scikit-learn</strong>
+      </div>
+      <ul style="margin-top: 8px; padding-left: 18px; font-size: 13px;">
+        <li>
+          Designed and parameterized a bandpass filter in HFSS as part of an EM + ML comparative workflow.
+        </li>
+        <li>
+          Automated fast-sweep simulations (0.6–2.4 GHz, 451 points) via PyAEDT using LHS over four geometry
+          variables (L1–L4) to build a 1000+ sample dataset.
+        </li>
+        <li>
+          Extracted key RF specifications (f₀, BW₃dB, IL, RL) and trained regression surrogates for rapid
+          design exploration.
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== PROJECT 3 ===== -->
+    <div style="margin-bottom: 26px;">
+      <div style="font-size: 16px; font-weight: 600; color:#0AC4E0;">
+        CNN Training with Log Quantization &amp; Taylor Series
+      </div>
+      <div style="font-size: 13px; opacity: 0.9; margin-top: 2px;">
+        <strong>Python, TensorFlow, VHDL</strong>
+      </div>
+      <ul style="margin-top: 8px; padding-left: 18px; font-size: 13px;">
+        <li>
+          Accelerated CNN training to 60 ms/epoch, achieving 99.24% training accuracy and 98.70% test accuracy
+          using log quantization with Taylor-series LUTs.
+        </li>
+        <li>
+          Validated embedded feasibility through VHDL simulations.
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== PROJECT 4 ===== -->
+    <div style="margin-bottom: 26px;">
+      <div style="font-size: 16px; font-weight: 600; color:#0AC4E0;">
+        Facts App
+      </div>
+      <div style="font-size: 13px; opacity: 0.9; margin-top: 2px;">
+        <strong>HTML, CSS, JavaScript, React, Supabase</strong>
+      </div>
+      <ul style="margin-top: 8px; padding-left: 18px; font-size: 13px;">
+        <li>
+          Built a responsive fact-sharing app with categorized submissions and automated link validation.
+        </li>
+        <li>
+          Implemented interactive ranking and reaction systems, automatically flagging posts with high
+          dislike counts as disputed.
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== PROJECT 5 ===== -->
+    <div style="margin-bottom: 26px;">
+      <div style="font-size: 16px; font-weight: 600; color:#0AC4E0;">
+        Movie Ticket Reservation System
+      </div>
+      <div style="font-size: 13px; opacity: 0.9; margin-top: 2px;">
+        <strong>HTML, CSS, Node.js, Express, MongoDB</strong>
+      </div>
+      <ul style="margin-top: 8px; padding-left: 18px; font-size: 13px;">
+        <li>
+          Developed a full-stack booking system with real-time seat availability and dynamic seat selection.
+        </li>
+        <li>
+          Implemented a secure Express + MongoDB backend for reservation storage and validation.
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== PROJECT 6 ===== -->
+    <div style="margin-bottom: 26px;">
+      <div style="font-size: 16px; font-weight: 600; color:#0AC4E0;">
+        Stock Market Monitor (Group Project)
+      </div>
+      <div style="font-size: 13px; opacity: 0.9; margin-top: 2px;">
+        <strong>Rust, Yahoo Finance API, plotters, ta, clap, tokio</strong>
+      </div>
+      <ul style="margin-top: 8px; padding-left: 18px; font-size: 13px;">
+        <li>
+          Developed a stock price visualization tool in Rust using functional programming principles.
+        </li>
+        <li>
+          Implemented a CLI with <code>--help</code> support and robust error handling for invalid symbols.
+        </li>
+        <li>
+          Integrated technical analysis indicators such as moving averages and Bollinger Bands.
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== PROJECT 7 ===== -->
+    <div style="margin-bottom: 26px;">
+      <div style="font-size: 16px; font-weight: 600; color:#0AC4E0;">
+        Red-Black Trees &amp; AVL Trees (Group Project)
+      </div>
+      <div style="font-size: 13px; opacity: 0.9; margin-top: 2px;">
+        <strong>Rust</strong>
+      </div>
+      <ul style="margin-top: 8px; padding-left: 18px; font-size: 13px;">
+        <li>
+          Implemented self-balancing binary search trees with guaranteed logarithmic-time complexity.
+        </li>
+        <li>
+          Supported insertion, deletion, and rebalancing using Rust’s memory-safety guarantees.
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===== PROJECT 8 ===== -->
+    <div>
+      <div style="font-size: 16px; font-weight: 600; color:#0AC4E0;">
+        Blog Website
+      </div>
+      <div style="font-size: 13px; opacity: 0.9; margin-top: 2px;">
+        <strong>HTML, CSS, JavaScript, Node.js, Express</strong>
+      </div>
+      <ul style="margin-top: 8px; padding-left: 18px; font-size: 13px;">
+        <li>
+          Designed and developed a personal blog platform enabling composition and publication of posts.
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="window info-window" id="skills">
+  <div class="title-bar">
+    <span>skills</span>
+    <span class="close" onclick="closeWindow('skills')">[x]</span>
+  </div>
+
+  <div class="info-content" style="text-align: left;">
+
+    <!-- ===== LANGUAGES ===== -->
+    <div style="margin-bottom: 24px;">
+      <div style="font-size: 16px; font-weight: 600; color:#0AC4E0;">
+        Languages
+      </div>
+      <div style="margin-top: 6px; font-size: 13px; line-height: 1.6;">
+        Python, C++, Java, Rust, VHDL, JavaScript, LaTeX
+      </div>
+    </div>
+
+    <!-- ===== TECHNOLOGIES & FRAMEWORKS ===== -->
+    <div style="margin-bottom: 24px;">
+      <div style="font-size: 16px; font-weight: 600; color:#0AC4E0;">
+        Technologies &amp; Frameworks
+      </div>
+
+      <div style="margin-top: 6px; font-size: 13px; line-height: 1.6;">
+        <strong>Machine Learning:</strong>
+        PyTorch, TensorFlow, scikit-learn, stable-baselines3, CVXPY, NumPy, pandas
+      </div>
+
+      <div style="margin-top: 6px; font-size: 13px; line-height: 1.6;">
+        <strong>Web Development:</strong>
+        ReactJS, ExpressJS, NodeJS
+      </div>
+
+      <div style="margin-top: 6px; font-size: 13px; line-height: 1.6;">
+        <strong>Databases:</strong>
+        MySQL, MongoDB, Supabase, PostgreSQL
+      </div>
+    </div>
+
+    <!-- ===== TOOLS ===== -->
+    <div>
+      <div style="font-size: 16px; font-weight: 600; color:#0AC4E0;">
+        Tools
+      </div>
+      <div style="margin-top: 6px; font-size: 13px; line-height: 1.6;">
+        Git, GitHub, Microsoft Power BI, REST APIs, Microsoft Azure, Atom,
+        Jupyter Notebook, Vivado, Netlify, Postman, Microsoft Excel
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="window info-window" id="links">
+  <div class="title-bar">
+    <span>links</span>
+    <span class="close" onclick="closeWindow('links')">[x]</span>
+  </div>
+
+  <div class="info-content" style="text-align: center;">
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/prabhroop-singh-5b2350224/"
+       target="_blank"
+       style="display:flex; align-items:center; justify-content:center; gap:12px;
+              margin-bottom:18px; color:#0AC4E0; text-decoration:none; font-size:14px;">
+      
+      <!-- LinkedIn Icon -->
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0AC4E0" stroke-width="2">
+        <rect x="2" y="2" width="20" height="20" rx="2"/>
+        <line x1="7" y1="10" x2="7" y2="17"/>
+        <line x1="7" y1="7" x2="7" y2="7"/>
+        <line x1="11" y1="10" x2="11" y2="17"/>
+        <path d="M11 13c0-1.5 1-3 3-3s3 1.2 3 3v4"/>
+      </svg>
+
+      linkedin.com/in/prabhroop-singh-5b2350224
+    </a>
+
+    <!-- GitHub -->
+    <a href="https://github.com/Prabhroop-Singh2002"
+       target="_blank"
+       style="display:flex; align-items:center; justify-content:center; gap:12px;
+              color:#0AC4E0; text-decoration:none; font-size:14px;">
+      
+      <!-- GitHub Icon -->
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0AC4E0" stroke-width="2">
+        <path d="M12 1c-6 0-11 5-11 11 0 4.8 3.1 8.8 7.4 10
+                 .6.1.8-.3.8-.6v-2.2c-3 .6-3.6-1.3-3.6-1.3
+                 -.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7
+                 1.1.1 1.7 1.2 1.7 1.2
+                 1 .1.6 2.3 2.7 1.6
+                 .1-.8.4-1.4.7-1.7
+                 -2.4-.3-4.9-1.2-4.9-5.4
+                 0-1.2.4-2.2 1.1-3
+                 -.1-.3-.5-1.4.1-2.9
+                 0 0 .9-.3 3 .9
+                 .9-.3 1.9-.4 2.9-.4
+                 1 0 2 .1 2.9.4
+                 2.1-1.2 3-.9 3-.9
+                 .6 1.5.2 2.6.1 2.9
+                 .7.8 1.1 1.8 1.1 3
+                 0 4.2-2.5 5.1-4.9 5.4
+                 .4.3.8 1 .8 2.1v3.1
+                 c0 .3.2.7.8.6
+                 4.3-1.2 7.4-5.2 7.4-10
+                 0-6-5-11-11-11z"/>
+      </svg>
+
+      github.com/Prabhroop-Singh2002
+    </a>
+
+    <div class="note" style="margin-top:24px;">
+      © 2026 Prabhroop Singh
+    </div>
+
+  </div>
+</div>
+
+
+
+<script>
+let zIndex = 10;
+
+function openWindow(id) {
+  const win = document.getElementById(id);
+  win.style.display = "block";
+  win.style.zIndex = ++zIndex;
+}
+
+function closeWindow(id) {
+  document.getElementById(id).style.display = "none";
+}
+</script>
+
+</body>
+</html>
